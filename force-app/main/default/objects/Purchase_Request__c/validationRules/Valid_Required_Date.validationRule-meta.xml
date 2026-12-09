@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Required_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>Required_By_Date__c &lt; Request_Date__c</errorConditionFormula>
+    <errorDisplayField>Required_By_Date__c</errorDisplayField>
+    <errorMessage>Required By Date cannot be earlier than Request Date.</errorMessage>
+</ValidationRule>

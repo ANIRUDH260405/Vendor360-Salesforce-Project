@@ -1,8 +1,69 @@
-.risk-item {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px;
-    margin-top: 8px;
-    border-bottom: 1px solid #ddd;
+.summary-box {
+    background: #f3f6fb;
+    border-radius: 8px;
+    padding: 16px;
+    position: relative;
+}
+
+.summary-box lightning-button {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+}
+
+.risk-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.risk-card {
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    border-top: 5px solid;
+}
+
+.risk-card p {
     font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.risk-card span {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.critical {
+    background: #fff0f0;
+    border-color: #c23934;
+    color: #a61a14;
+}
+
+.high {
+    background: #fff4e5;
+    border-color: #dd7a00;
+    color: #8a4b00;
+}
+
+.medium {
+    background: #fff9df;
+    border-color: #d8a500;
+    color: #805b00;
+}
+
+.low {
+    background: #eaf6ee;
+    border-color: #2e844a;
+    color: #216e39;
+}
+
+.table-toolbar {
+    max-width: 350px;
+}
+
+@media (max-width: 700px) {
+    .risk-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }

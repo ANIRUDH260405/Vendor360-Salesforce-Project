@@ -1,0 +1,117 @@
+<template>
+    <lightning-card title="Vendor360 Live Performance Summary" icon-name="standard:performance">
+        <div class="slds-p-around_medium">
+
+            <div class="kpi-grid slds-m-bottom_large">
+                <div class="kpi-card total">
+                    <p>Total Records</p>
+                    <span>{totalRecords}</span>
+                </div>
+                <div class="kpi-card quality">
+                    <p>Average Quality Score</p>
+                    <span>{averageQuality}</span>
+                </div>
+                <div class="kpi-card delivery">
+                    <p>Average Delivery Rate</p>
+                    <span>{averageDelivery}</span>
+                </div>
+            </div>
+
+            <div class="rating-grid slds-m-bottom_large">
+                <div class="rating-card excellent">
+                    <p>Excellent</p>
+                    <span>{excellentCount}</span>
+                </div>
+                <div class="rating-card good">
+                    <p>Good</p>
+                    <span>{goodCount}</span>
+                </div>
+                <div class="rating-card average">
+                    <p>Average</p>
+                    <span>{averageCount}</span>
+                </div>
+                <div class="rating-card poor">
+                    <p>Poor</p>
+                    <span>{poorCount}</span>
+                </div>
+            </div>
+
+            <div class="distribution-panel slds-m-bottom_large">
+                <h3>Vendor Performance Distribution</h3>
+
+                <div class="bar-row">
+                    <span>Excellent</span>
+                    <div class="bar-track">
+                        <div class="bar-fill excellent-fill" style={excellentWidth}></div>
+                    </div>
+                    <strong>{excellentCount}</strong>
+                </div>
+
+                <div class="bar-row">
+                    <span>Good</span>
+                    <div class="bar-track">
+                        <div class="bar-fill good-fill" style={goodWidth}></div>
+                    </div>
+                    <strong>{goodCount}</strong>
+                </div>
+
+                <div class="bar-row">
+                    <span>Average</span>
+                    <div class="bar-track">
+                        <div class="bar-fill average-fill" style={averageWidth}></div>
+                    </div>
+                    <strong>{averageCount}</strong>
+                </div>
+
+                <div class="bar-row">
+                    <span>Poor</span>
+                    <div class="bar-track">
+                        <div class="bar-fill poor-fill" style={poorWidth}></div>
+                    </div>
+                    <strong>{poorCount}</strong>
+                </div>
+            </div>
+
+            <div class="table-toolbar slds-m-bottom_small">
+                <lightning-combobox
+                    label="Filter by Performance Rating"
+                    value={selectedRating}
+                    options={ratingOptions}
+                    onchange={handleRatingChange}>
+                </lightning-combobox>
+
+                <lightning-button
+                    label="Refresh"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}
+                    disabled={isRefreshing}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading performance records"></lightning-spinner>
+            </template>
+
+            <template if:true={hasRecords}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={filteredPerformances}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:false={hasRecords}>
+                    <p class="slds-p-around_medium">
+                        No vendor records match the selected rating.
+                    </p>
+                </template>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-p-around_small">{error}</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

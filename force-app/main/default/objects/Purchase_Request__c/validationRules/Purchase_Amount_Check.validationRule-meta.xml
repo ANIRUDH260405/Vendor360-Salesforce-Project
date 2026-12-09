@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Purchase_Amount_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>Request_Amount__c &lt;= 0</errorConditionFormula>
+    <errorDisplayField>Request_Amount__c</errorDisplayField>
+    <errorMessage>Purchase Request Amount must be greater than zero.</errorMessage>
+</ValidationRule>

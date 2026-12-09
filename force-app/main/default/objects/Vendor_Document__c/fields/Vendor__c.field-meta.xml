@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vendor__c</fullName>
+    <description>Links this compliance document to its registered vendor.</description>
+    <inlineHelpText>Select the vendor associated with this document.</inlineHelpText>
+    <label>Vendor</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Vendor Documents</relationshipLabel>
+    <relationshipName>Vendor_Documents</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>
